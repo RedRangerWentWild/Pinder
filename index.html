@@ -7,15 +7,11 @@
     <title>Pinder — Find Your Study Match</title>
     <meta name="description"
         content="Pinder — Swipe right on your perfect study partner. Match by subjects, schedule, and study style." />
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
         href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
         rel="stylesheet" />
-
-    <!-- Stylesheets -->
     <link rel="stylesheet" href="css/base.css" />
     <link rel="stylesheet" href="css/onboarding.css" />
     <link rel="stylesheet" href="css/deck.css" />
@@ -24,19 +20,15 @@
 </head>
 
 <body>
-
-    <!-- ===== ONBOARDING ===== -->
     <div id="screen-onboarding" class="screen active">
         <div class="onboard-logo">PINDER</div>
         <p class="onboard-tagline">Swipe right on your perfect study partner ✨</p>
-
         <div class="onboard-card">
             <div class="form-group">
                 <label class="form-label">Your Name</label>
                 <input id="inp-name" class="form-input" type="text" placeholder="e.g. Aarav Sharma"
                     autocomplete="off" />
             </div>
-
             <div class="form-group">
                 <label class="form-label">Study Hours / Day</label>
                 <div class="slider-container">
@@ -44,7 +36,6 @@
                     <div class="slider-val"><span id="hours-val">4</span> hrs <span>/ day</span></div>
                 </div>
             </div>
-
             <div class="form-group">
                 <label class="form-label">When You Study</label>
                 <div class="chips" id="chips-time" data-multi="false">
@@ -53,7 +44,6 @@
                     <div class="chip" data-val="Night Owl">🌙 Night Owl</div>
                 </div>
             </div>
-
             <div class="form-group">
                 <label class="form-label">Study Technique</label>
                 <div class="chips" id="chips-technique" data-multi="false">
@@ -63,7 +53,6 @@
                     <div class="chip" data-val="Flashcards">📖 Flashcards</div>
                 </div>
             </div>
-
             <div class="form-group">
                 <label class="form-label">Subjects <span class="label-hint">(multi-select)</span></label>
                 <div class="chips" id="chips-subjects" data-multi="true">
@@ -72,7 +61,6 @@
                     <div class="chip" data-val="Maths">📐 Maths</div>
                 </div>
             </div>
-
             <div class="form-group">
                 <label class="form-label">Your Goal</label>
                 <div class="chips" id="chips-goal" data-multi="false">
@@ -81,13 +69,10 @@
                     <div class="chip" data-val="Assignment Help">🤝 Assignment Help</div>
                 </div>
             </div>
-
             <div id="form-error" class="form-error">⚠️ Please fill in all fields before continuing.</div>
             <button id="btn-start" class="btn-start">Find My Study Match 🔥</button>
         </div>
     </div>
-
-    <!-- ===== LOADING ===== -->
     <div id="screen-loading" class="screen">
         <div class="loading-logo">PINDER</div>
         <p class="loading-text">Finding your study matches...</p>
@@ -97,8 +82,6 @@
             <div class="dot"></div>
         </div>
     </div>
-
-    <!-- ===== DISCOVER ===== -->
     <div id="screen-discover" class="screen">
         <div class="top-bar">
             <div class="top-bar-logo">PINDER</div>
@@ -107,7 +90,6 @@
                 <div id="user-avatar" class="user-avatar">?</div>
             </div>
         </div>
-
         <div class="deck-wrapper">
             <div class="deck" id="deck"></div>
             <div class="empty-state" id="empty-state">
@@ -118,16 +100,12 @@
             </div>
         </div>
     </div>
-
     <div class="action-btns">
         <button class="action-btn btn-undo" id="btn-undo" title="Undo">↩️</button>
         <button class="action-btn btn-nope" id="btn-nope" title="Nope">✕</button>
         <button class="action-btn btn-super" id="btn-super" title="Super Study">⭐</button>
         <button class="action-btn btn-like" id="btn-like" title="Like">♥</button>
     </div>
-    </div>
-
-    <!-- ===== MATCHES ===== -->
     <div id="screen-matches" class="screen">
         <div class="matches-header">
             <div class="matches-title">💬 My Matches</div>
@@ -143,8 +121,6 @@
             <div class="matches-empty-sub">Start swiping to find your study partner!</div>
         </div>
     </div>
-
-    <!-- ===== BOTTOM NAV ===== -->
     <nav id="bottom-nav">
         <div class="nav-item active" id="nav-discover" onclick="switchTab('discover')">
             <div class="nav-icon">🔥</div>
@@ -155,8 +131,6 @@
             <div class="nav-label">Matches</div>
         </div>
     </nav>
-
-    <!-- ===== MATCH OVERLAY ===== -->
     <div id="match-overlay">
         <div class="match-title">STUDY MATCH! 🎉</div>
         <p class="match-sub">You and <span id="match-partner-name">Alex</span> are vibing!</p>
@@ -172,8 +146,6 @@
             <button class="btn-keep" id="btn-keep-swiping">Keep Swiping →</button>
         </div>
     </div>
-
-    <!-- ===== JS Modules (order matters) ===== -->
     <script src="js/state.js"></script>
     <script src="js/ui.js"></script>
     <script src="js/api.js"></script>
