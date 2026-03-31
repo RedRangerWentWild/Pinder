@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Pinder — Find Your Study Match 📚🔥
 
 Pinder is a Tinder-inspired web application designed to help students find perfect study partners based on their schedules, goals, and preferred study techniques. It features a swipeable deck interface, real-time compatibility calculation, and a fully responsive design.
@@ -48,3 +49,7 @@ Because Pinder is built with pure Vanilla HTML/CSS/JS without any build tools, s
 
 ## 🌐 Deployment
 This project is deployment-ready as a static site. You can easily drag and drop the project folder into platforms like **Vercel**, **Netlify**, or **GitHub Pages**.
+=======
+# Pinder
+The ideal study partner, Pinder helps you to find the perfect study partner for you based upon your study preferences ,Pinder finds the most compatible study partners for you.
+>>>>>>> 687ba0d57445fb938e5b8f0be60b1e9cafdd78f0
