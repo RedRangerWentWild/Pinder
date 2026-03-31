@@ -16,6 +16,7 @@ btnTheme.addEventListener('click', () => {
 
     // Icon update
     btnTheme.textContent = newTheme === 'light' ? '☀️' : '🌙';
+    localStorage.setItem('pinder_theme', newTheme);
 });
 
 /* =============================================
@@ -95,8 +96,9 @@ if (btnStart) {
         // Show the user's initial in the avatar
         document.getElementById('user-avatar').textContent = name[0].toUpperCase();
 
-        // Transition: onboarding → loading → discover
-        showScreen('loading');
+        // Transition directly to discover screen with skeletal loaders
+        showScreen('discover');
+        document.getElementById('bottom-nav').classList.add('show');
         fetchPartners(false);
     });
 }
@@ -104,9 +106,9 @@ if (btnStart) {
 /* =============================================
    ACTION BUTTONS
    ============================================= */
-document.getElementById('btn-nope')?.addEventListener('click', () => triggerSwipe('left'));
-document.getElementById('btn-like')?.addEventListener('click', () => triggerSwipe('right'));
-document.getElementById('btn-super')?.addEventListener('click', () => triggerSwipe('right')); // Super = like
+document.getElementById('btn-nope')?.addEventListener('click', throttle(() => triggerSwipe('left'), 600));
+document.getElementById('btn-like')?.addEventListener('click', throttle(() => triggerSwipe('right'), 600));
+document.getElementById('btn-super')?.addEventListener('click', throttle(() => triggerSwipe('right'), 600)); // Super = like
 document.getElementById('btn-undo')?.addEventListener('click', () => doUndo());
 
 /* =============================================
@@ -123,6 +125,14 @@ if (btnLoadMore) {
    INITIALISE
    ============================================= */
 document.addEventListener('DOMContentLoaded', () => {
+    // Restore Theme
+    const savedTheme = localStorage.getItem('pinder_theme');
+    if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+        const btnThemeBtn = document.getElementById('btn-theme');
+        if (btnThemeBtn) btnThemeBtn.textContent = savedTheme === 'light' ? '☀️' : '🌙';
+    }
+
     // Restore any saved matches from previous sessions
     loadMatchesFromStorage();
     renderMatchesGrid();

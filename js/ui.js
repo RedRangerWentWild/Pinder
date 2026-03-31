@@ -4,6 +4,16 @@
  */
 
 /* ── Utilities ───────────────────────────────── */
+function throttle(fn, limit) {
+    let inThrottle;
+    return (...args) => {
+        if (!inThrottle) {
+            fn(...args);
+            inThrottle = true;
+            setTimeout(() => inThrottle = false, limit);
+        }
+    };
+}
 
 /** debounce: delays fn execution until `delay` ms after last call */
 function debounce(fn, delay) {
@@ -12,6 +22,33 @@ function debounce(fn, delay) {
         clearTimeout(timer);
         timer = setTimeout(() => fn(...args), delay);
     };
+}
+
+/* ── Skeleton loaders ────────────────────────── */
+function showSkeletons() {
+    const deckEl = document.getElementById('deck');
+    if (!deckEl) return;
+    deckEl.innerHTML = '';
+    for (let i = 2; i >= 0; i--) {
+        const skel = document.createElement('div');
+        skel.className = 'skeleton-card shadow-card';
+        const ty = i * 12;
+        const scale = 1 - i * 0.04;
+        skel.style.transform = `scale(${scale}) translateY(${ty}px)`;
+        skel.style.zIndex = String(3 - i);
+        skel.innerHTML = `
+            <div class="skeleton-photo"></div>
+            <div class="skeleton-body">
+                <div class="skeleton-line" style="width: 60%"></div>
+                <div class="skeleton-line short"></div>
+                <div style="margin-top:auto;display:flex;gap:4px;">
+                    <span class="skeleton-line tag"></span>
+                    <span class="skeleton-line tag" style="width: 80px"></span>
+                </div>
+            </div>
+        `;
+        deckEl.appendChild(skel);
+    }
 }
 
 /* ── Screen switcher ─────────────────────────── */

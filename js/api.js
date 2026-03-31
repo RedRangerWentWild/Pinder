@@ -59,15 +59,22 @@ function computeScore(partner) {
  */
 async function fetchPartners(append = false) {
     const loadMoreBtn = document.getElementById('btn-load-more');
-    if (loadMoreBtn) {
-        loadMoreBtn.disabled = true;
-        loadMoreBtn.textContent = 'Loading… ⏳';
+
+    if (append) {
+        currentPage++;
+        if (loadMoreBtn) {
+            loadMoreBtn.disabled = true;
+            loadMoreBtn.textContent = 'Loading… ⏳';
+        }
+    } else {
+        currentPage = 1;
+        showSkeletons();
     }
 
     const YEAR_LABELS = ['1st Year', '2nd Year', '3rd Year', '4th Year'];
 
     try {
-        const res = await fetch('https://randomuser.me/api/?results=50');
+        const res = await fetch(`https://randomuser.me/api/?results=50&seed=studypartner&page=${currentPage}`);
         const data = await res.json();
 
         // HOF 1 — .map(): transform raw API response into study partner objects
@@ -117,12 +124,7 @@ async function fetchPartners(append = false) {
     }
 
     if (!append) {
-        // Initial load: transition to discover after loading animation
-        setTimeout(() => {
-            buildDeck();
-            showScreen('discover');
-            document.getElementById('bottom-nav').classList.add('show');
-        }, 1800);
+        buildDeck();
     } else {
         if (loadMoreBtn) {
             loadMoreBtn.disabled = false;
