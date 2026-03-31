@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinder — Find Your Study Match</title>
+    <meta name="description"
+        content="Pinder — Swipe right on your perfect study partner. Match by subjects, schedule, and study style." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+        rel="stylesheet" />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/onboarding.css" />
+    <link rel="stylesheet" href="css/deck.css" />
+    <link rel="stylesheet" href="css/overlay.css" />
+    <link rel="stylesheet" href="css/nav.css" />
+</head>
+
+<body>
+
+    <!-- ===== ONBOARDING ===== -->
+    <div id="screen-onboarding" class="screen active">
+        <div class="onboard-logo">PINDER</div>
+        <p class="onboard-tagline">Swipe right on your perfect study partner ✨</p>
+
+        <div class="onboard-card">
+            <div class="form-group">
+                <label class="form-label">Your Name</label>
+                <input id="inp-name" class="form-input" type="text" placeholder="e.g. Aarav Sharma"
+                    autocomplete="off" />
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Study Hours / Day</label>
+                <div class="slider-container">
+                    <input id="inp-hours" class="hours-slider" type="range" min="1" max="10" value="4" />
+                    <div class="slider-val"><span id="hours-val">4</span> hrs <span>/ day</span></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">When You Study</label>
+                <div class="chips" id="chips-time" data-multi="false">
+                    <div class="chip" data-val="Early Bird">🌅 Early Bird</div>
+                    <div class="chip" data-val="Afternoon">☀️ Afternoon</div>
+                    <div class="chip" data-val="Night Owl">🌙 Night Owl</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Study Technique</label>
+                <div class="chips" id="chips-technique" data-multi="false">
+                    <div class="chip" data-val="Pomodoro">🍅 Pomodoro</div>
+                    <div class="chip" data-val="Deep Work">🧘 Deep Work</div>
+                    <div class="chip" data-val="Mixed">⚡ Mixed</div>
+                    <div class="chip" data-val="Flashcards">📖 Flashcards</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Subjects <span class="label-hint">(multi-select)</span></label>
+                <div class="chips" id="chips-subjects" data-multi="true">
+                    <div class="chip" data-val="DSA">💻 DSA</div>
+                    <div class="chip" data-val="WAP">🌐 WAP</div>
+                    <div class="chip" data-val="Maths">📐 Maths</div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Your Goal</label>
+                <div class="chips" id="chips-goal" data-multi="false">
+                    <div class="chip" data-val="Exam Prep">📝 Exam Prep</div>
+                    <div class="chip" data-val="Concept Building">🧠 Concept Building</div>
+                    <div class="chip" data-val="Assignment Help">🤝 Assignment Help</div>
+                </div>
+            </div>
+
+            <div id="form-error" class="form-error">⚠️ Please fill in all fields before continuing.</div>
+            <button id="btn-start" class="btn-start">Find My Study Match 🔥</button>
+        </div>
+    </div>
+
+    <!-- ===== LOADING ===== -->
+    <div id="screen-loading" class="screen">
+        <div class="loading-logo">PINDER</div>
+        <p class="loading-text">Finding your study matches...</p>
+        <div class="loading-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+    </div>
+
+    <!-- ===== DISCOVER ===== -->
+    <div id="screen-discover" class="screen">
+        <div class="top-bar">
+            <div class="top-bar-logo">PINDER</div>
+            <div style="display:flex;align-items:center;gap:10px;">
+                <button id="btn-theme" class="btn-theme" title="Toggle theme">🌙</button>
+                <div id="user-avatar" class="user-avatar">?</div>
+            </div>
+        </div>
+
+        <div class="deck-wrapper">
+            <div class="deck" id="deck"></div>
+            <div class="empty-state" id="empty-state">
+                <div class="empty-emoji">🎓</div>
+                <div class="empty-title">You've seen everyone!</div>
+                <div class="empty-sub">Check your matches or come back later.</div>
+                <button id="btn-load-more" class="btn-load-more">Load More Partners 🔄</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="action-btns">
+        <button class="action-btn btn-undo" id="btn-undo" title="Undo">↩️</button>
+        <button class="action-btn btn-nope" id="btn-nope" title="Nope">✕</button>
+        <button class="action-btn btn-super" id="btn-super" title="Super Study">⭐</button>
+        <button class="action-btn btn-like" id="btn-like" title="Like">♥</button>
+    </div>
+    </div>
+
+    <!-- ===== MATCHES ===== -->
+    <div id="screen-matches" class="screen">
+        <div class="matches-header">
+            <div class="matches-title">💬 My Matches</div>
+            <div class="matches-count" id="matches-count">0</div>
+        </div>
+        <div class="search-wrap">
+            <input id="inp-search" class="search-input" type="search" placeholder="🔍 Search matches by name…" />
+        </div>
+        <div id="matches-grid" class="matches-grid"></div>
+        <div id="matches-empty" class="matches-empty">
+            <div class="matches-empty-icon">💔</div>
+            <div class="matches-empty-title">No matches yet</div>
+            <div class="matches-empty-sub">Start swiping to find your study partner!</div>
+        </div>
+    </div>
+
+    <!-- ===== BOTTOM NAV ===== -->
+    <nav id="bottom-nav">
+        <div class="nav-item active" id="nav-discover" onclick="switchTab('discover')">
+            <div class="nav-icon">🔥</div>
+            <div class="nav-label">Discover</div>
+        </div>
+        <div class="nav-item" id="nav-matches" onclick="switchTab('matches')">
+            <div class="nav-icon">💬</div>
+            <div class="nav-label">Matches</div>
+        </div>
+    </nav>
+
+    <!-- ===== MATCH OVERLAY ===== -->
+    <div id="match-overlay">
+        <div class="match-title">STUDY MATCH! 🎉</div>
+        <p class="match-sub">You and <span id="match-partner-name">Alex</span> are vibing!</p>
+        <div class="match-photos">
+            <img id="match-user-photo" class="match-photo" src="" alt="You" />
+            <div class="match-heart">❤️</div>
+            <img id="match-partner-photo" class="match-photo" src="" alt="Match" />
+        </div>
+        <div class="match-name" id="match-name-display">—</div>
+        <div class="match-pct" id="match-pct-display">—% match</div>
+        <div class="match-btns">
+            <button class="btn-msg" onclick="alert('📬 Message feature coming soon!')">Send Message 💬</button>
+            <button class="btn-keep" id="btn-keep-swiping">Keep Swiping →</button>
+        </div>
+    </div>
+
+    <!-- ===== JS Modules (order matters) ===== -->
+    <script src="js/state.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/deck.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>

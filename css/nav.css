@@ -1,0 +1,56 @@
+/* =============================================
+   NAV — Bottom navigation bar
+   ============================================= */
+
+#bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 72px;
+    background: rgba(13, 13, 13, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    display: none;
+    align-items: center;
+    justify-content: space-around;
+    z-index: 50;
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+#bottom-nav.show {
+    display: flex;
+}
+
+.nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 12px;
+    color: var(--text2);
+    transition: color 0.2s;
+}
+
+.nav-item.active {
+    color: var(--pink);
+}
+
+.nav-icon {
+    font-size: 22px;
+    transition: transform 0.2s var(--ease);
+}
+
+.nav-item:hover .nav-icon {
+    transform: scale(1.15);
+}
+
+.nav-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}

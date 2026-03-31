@@ -1,0 +1,201 @@
+/* =============================================
+   ONBOARDING — form, chips, slider, buttons
+   ============================================= */
+
+#screen-onboarding {
+    background: linear-gradient(160deg, #0D0D0D 0%, #1a0a0e 60%, #0D0D0D 100%);
+    overflow-y: auto;
+    align-items: center;
+    padding: 40px 20px 120px;
+}
+
+/* ── Logo + tagline ──────────────────────────── */
+.onboard-logo {
+    font-family: var(--font-logo);
+    font-size: 52px;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 3px;
+    margin-bottom: 4px;
+}
+
+.onboard-tagline {
+    color: var(--text2);
+    font-size: 14px;
+    margin-bottom: 36px;
+    letter-spacing: 0.5px;
+}
+
+/* ── Card container ──────────────────────────── */
+.onboard-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 32px;
+    width: 100%;
+    max-width: 440px;
+    box-shadow: var(--shadow);
+}
+
+/* ── Form elements ───────────────────────────── */
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text2);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.label-hint {
+    color: #555;
+    font-size: 11px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.form-input {
+    width: 100%;
+    background: var(--bg3);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 16px;
+    padding: 14px 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    border-color: var(--pink);
+}
+
+.form-input::placeholder {
+    color: #555;
+}
+
+/* ── Slider ──────────────────────────────────── */
+.hours-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(to right,
+            var(--pink) 0%,
+            var(--pink) var(--pct, 33%),
+            #333 var(--pct, 33%),
+            #333 100%);
+    outline: none;
+    cursor: pointer;
+}
+
+.hours-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--grad);
+    box-shadow: 0 0 12px rgba(255, 68, 88, 0.5);
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.hours-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.slider-val {
+    text-align: right;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--pink);
+    margin-top: 8px;
+}
+
+.slider-val span {
+    font-size: 13px;
+    color: var(--text2);
+    font-weight: 400;
+}
+
+/* ── Chips ───────────────────────────────────── */
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    background: var(--bg3);
+    border: 1.5px solid var(--border);
+    border-radius: 100px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    color: var(--text2);
+    user-select: none;
+    transition: all 0.2s var(--ease);
+}
+
+.chip:hover {
+    border-color: var(--pink);
+    color: var(--text);
+    transform: scale(1.04);
+}
+
+.chip.selected {
+    background: var(--grad);
+    border-color: transparent;
+    color: #fff;
+    box-shadow: 0 4px 16px rgba(255, 68, 88, 0.35);
+    transform: scale(1.05);
+}
+
+/* ── Validation error ────────────────────────── */
+.form-error {
+    color: var(--pink);
+    font-size: 13px;
+    margin-top: -8px;
+    margin-bottom: 12px;
+    font-weight: 500;
+    display: none;
+}
+
+.form-error.show {
+    display: block;
+}
+
+/* ── Start button ────────────────────────────── */
+.btn-start {
+    width: 100%;
+    padding: 16px;
+    background: var(--grad);
+    border: none;
+    border-radius: 100px;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    box-shadow: 0 8px 30px rgba(255, 68, 88, 0.4);
+    transition: all 0.2s var(--ease);
+}
+
+.btn-start:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 40px rgba(255, 68, 88, 0.55);
+}
+
+.btn-start:active {
+    transform: scale(0.98);
+}
