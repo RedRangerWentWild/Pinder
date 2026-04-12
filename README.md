@@ -2,8 +2,6 @@
 
 Pinder is a Tinder-inspired web application designed to help students find perfect study partners based on their schedules, goals, and preferred study techniques. It features a swipeable deck interface, real-time compatibility calculation, and a fully responsive design.
 
-![Pinder App Preview](./preview.png) *(Add a screenshot of your app here)*
-
 ## 🚀 Purpose
 Finding a study partner who matches your vibe and schedule is hard. Pinder solves this by taking your study preferences (subjects, hours, time of day) and instantly calculating compatibility scores with other students, presenting them in an intuitive, gesture-based swipe deck.
 
